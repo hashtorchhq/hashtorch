@@ -17,7 +17,7 @@
       ["ray-left", "Calibrated by design", "Rungs from 40 to 256 bits. Small ones fall to laptops; anything past the public classical records is news.", "/ladder", "The full ladder"],
     ],
     solvers: [
-      ["wave-right", "Break a rung, get paid", "Find k with k·G = Q. Commit, wait 5 blocks, reveal. The bounty pays out after a 30-block window.", "/ladder", "Open rungs"],
+      ["wave-right", "Break a rung, claim its bounty", "Find k with k·G = Q. Commit, wait 5 blocks, reveal. Any USDG funded on that rung pays out after a 30-block window.", "/ladder", "Open rungs"],
       ["prism-center", "Front-running doesn't work", "A key copied from the mempool loses to any earlier commit of the same key.", "/ladder#verify", "Read the rules"],
       ["ray-left", "Rebuild every curve", "p, b, G and Q come from keccak256 of a Bitcoin block hash. Run the generator and get the same numbers.", "/ladder#verify", "Verify it yourself"],
     ],
