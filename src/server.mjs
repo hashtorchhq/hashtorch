@@ -50,7 +50,9 @@ async function readState() {
   const calls = [{ target: DEP.ladder, allowFailure: false, callData: LI.encodeFunctionData("threatLevel") },
     ...SIZES.map((n) => ({ target: DEP.ladder, allowFailure: false, callData: LI.encodeFunctionData("rung", [n]) })),
     ...FUSES.flatMap(([, a]) => FUSE_FIELDS.map((f) => ({ target: a, allowFailure: false, callData: FI.encodeFunctionData(f) })))];
-  const [res, block] = await Promise.all([MC3.aggregate3(calls), provider.getBlock("latest")]);
+  // a chain without Multicall3 (the local demo chain) gets the same calls one by one
+  const multi = NET === "mainnet" ? MC3.aggregate3(calls) : Promise.all(calls.map(async (c) => ({ success: true, returnData: await provider.call({ to: c.target, data: c.callData }) })));
+  const [res, block] = await Promise.all([multi, provider.getBlock("latest")]);
   await scanLogs(block.number).catch(() => {});
   const dec = (iface, fn, i) => iface.decodeFunctionResult(fn, res[i].returnData);
   const level = dec(LI, "threatLevel", 0)[0];

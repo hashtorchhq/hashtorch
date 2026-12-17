@@ -274,3 +274,15 @@ a.soc:focus-visible { outline: 2px solid #138a4c; outline-offset: 2px; }
 .demo-play:focus-visible, .demo-tabs .filter-pill:focus-visible { outline: 2px solid #138a4c; outline-offset: 3px; }
 .demo-cap { margin-top: 16px; max-width: 720px; font-size: 15px; line-height: 1.55; color: var(--ink-secondary); }
 @media (max-width: 640px) { .demo-tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; } .demo-tabs .filter-pill { flex: 0 0 auto; } .demo-frame { border-radius: 12px; } }
+/* the flow's core tile carries the Hashtorch mark */
+.core-mark { width: 64%; height: auto; display: block; margin: auto; }
+.core-tile { display: grid; place-items: center; }
+/* wider layout: sections, nav, hero and page heads fill more of large screens */
+.container, .nav, .hero-bottom-stage, .page-head { max-width: 1440px; }
+.container { padding: 0 40px; }
+.flow-overlay { max-width: 1220px; }
+@media (min-width: 1600px) {
+  .container, .nav, .hero-bottom-stage, .page-head { max-width: min(1880px, 90vw); }
+  .flow-overlay { max-width: min(1520px, 76vw); }
+}
+@media (max-width: 640px) { .container { padding: 0 20px; } }
