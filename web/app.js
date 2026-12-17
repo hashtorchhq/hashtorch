@@ -36,10 +36,12 @@
     const broken = s.rungs.filter((r) => r.broken), open = s.rungs.filter((r) => !r.broken);
     $("#netBadge").textContent = s.network === "mainnet" ? "Live on Robinhood Chain mainnet" : "Local demo chain";
     $("#winTitle").textContent = `threatLevel() = ${s.threatLevel}`;
-    $("#miniRungs").innerHTML = s.rungs.slice(0, 5).map((r) => `<div class="deal-card"><strong>${r.n}-bit</strong><span class="st${r.broken ? " br" : ""}">${r.broken ? "broken" : "holding"}</span></div>`).join("");
-    $("#miniLevel").textContent = s.threatLevel || "0"; $("#miniFill").style.width = pct(s.threatLevel || 40) + "%";
-    const top = broken.sort((a, b) => b.n - a.n)[0];
-    $("#miniNote").textContent = top ? `${top.n}-bit broken ${top.brokenAt ? ago(top.brokenAt) : ""}` : "No rung broken yet";
+    $("#miniRungs").innerHTML = s.rungs.slice(0, 4).map((r) => `<div class="deal-card"><strong>${r.n}-bit</strong><span class="st${r.broken ? " br" : ""}">${r.broken ? "broken" : "holding"}</span></div>`).join("");
+    $("#miniLevel").textContent = s.threatLevel || "0";
+    const top = [...broken].sort((a, b) => b.n - a.n)[0], next = open.sort((a, b) => a.n - b.n)[0];
+    $("#miniSegs").innerHTML = s.rungs.map((r) => `<i class="${r.broken ? "on" : r.n > 120 ? "far" : ""}" title="${r.n}-bit ${r.broken ? "broken" : "holding"}"></i>`).join("");
+    $("#miniLast").textContent = top ? `${top.n}-bit · ${top.brokenAt ? ago(top.brokenAt) : ""}` : "none yet";
+    $("#miniNext").textContent = next ? `${next.n}-bit · holding` : "all broken";
     $("#flowRungs").textContent = `${s.rungs.length} rungs, ${s.rungs[0].n} to ${s.rungs.at(-1).n} bits`;
     $("#flowLevel").textContent = `threatLevel() = ${s.threatLevel}`;
     const demo = s.fuses.find((f) => f.key === "qTSLAd"), real = s.fuses.find((f) => f.key === "qTSLA");

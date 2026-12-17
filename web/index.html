@@ -56,11 +56,15 @@
             <div class="deal-card"><strong>Loading rungs</strong><div class="skeleton-line"></div></div>
             <div class="deal-card"><strong>&nbsp;</strong><div class="skeleton-line"></div></div>
           </div>
-          <div>
-            <strong>Threat level</strong>
-            <div class="mini-level"><b id="miniLevel">–</b><span>bits broken</span></div>
-            <div class="mini-meter"><i id="miniFill"></i><em title="Public classical records stop below 120 bits"></em></div>
-            <div class="mini-note" id="miniNote">&nbsp;</div>
+          <div class="tl">
+            <div class="tl-head"><span>Threat level</span><span class="tl-live"><i></i>live</span></div>
+            <div class="tl-num"><b id="miniLevel">–</b><span>bits broken</span></div>
+            <div class="tl-segs" id="miniSegs"></div>
+            <div class="tl-scale"><span>40</span><span class="mid">≈120 classical record</span><span>256</span></div>
+            <div class="tl-rows">
+              <div><span>Last break</span><b id="miniLast">–</b></div>
+              <div><span>Next rung</span><b id="miniNext">–</b></div>
+            </div>
           </div>
         </div>
       </div>
