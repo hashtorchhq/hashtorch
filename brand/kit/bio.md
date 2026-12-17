@@ -28,4 +28,4 @@ Live on Robinhood Chain mainnet. The 40, 48, 56 and 64-bit locks were broken on 
 laptop on purpose (64 bits took 44 seconds) to calibrate what classical computers
 can do. Not audited.
 
-hashtorch.com · github.com/hashtorchhq
+hashtorch.com · x.com/hashtorchquant · github.com/hashtorchhq
