@@ -237,3 +237,12 @@ footer .footer-upper { position: relative; }
 .deal-card { padding: 10px 12px; margin-bottom: 8px; }
 .partner-col { padding-bottom: 26px; }
 @media (min-width: 1600px) { .hero { min-height: 800px; } .hero-content { margin-top: 64px; } }
+/* hero: a little more compact */
+.hero { min-height: 680px; padding-top: 22px; }
+.hero-content { margin: 40px auto 28px; }
+.hero-badge { margin-bottom: 16px; }
+.hero-title { font-size: clamp(2.4rem, 4.6vw, 3.75rem); margin-bottom: 14px; }
+.hero-subtitle { margin-bottom: 22px; }
+.window-body { padding: 14px 14px 18px; }
+.deal-card { padding: 9px 11px; margin-bottom: 7px; }
+@media (min-width: 1600px) { .hero { min-height: 740px; } .hero-content { margin-top: 52px; } }
