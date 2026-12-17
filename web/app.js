@@ -36,7 +36,7 @@
     const broken = s.rungs.filter((r) => r.broken), open = s.rungs.filter((r) => !r.broken);
     $("#netBadge").textContent = s.network === "mainnet" ? "Live on Robinhood Chain mainnet" : "Local demo chain";
     $("#winTitle").textContent = `threatLevel() = ${s.threatLevel}`;
-    $("#miniRungs").innerHTML = s.rungs.slice(0, 4).map((r) => `<div class="deal-card"><strong>${r.n}-bit</strong><span class="st${r.broken ? " br" : ""}">${r.broken ? "broken" : "holding"}</span></div>`).join("");
+    $("#miniRungs").innerHTML = s.rungs.slice(0, 5).map((r) => `<div class="deal-card"><strong>${r.n}-bit</strong><span class="st${r.broken ? " br" : ""}">${r.broken ? "broken" : "holding"}</span></div>`).join("");
     $("#miniLevel").textContent = s.threatLevel || "0";
     const top = [...broken].sort((a, b) => b.n - a.n)[0], next = open.sort((a, b) => a.n - b.n)[0];
     $("#miniSegs").innerHTML = s.rungs.map((r) => `<i class="${r.broken ? "on" : r.n > 120 ? "far" : ""}" title="${r.n}-bit ${r.broken ? "broken" : "holding"}"></i>`).join("");

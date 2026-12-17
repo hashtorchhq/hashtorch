@@ -227,3 +227,13 @@ footer .footer-upper { position: relative; }
 /* logo tile: square, white, like the Hashfort logotile, with the green H */
 .brand-mark.logotile, .hero .brand-mark.logotile { width: 34px; height: 34px; border-radius: 0; background: #fff; padding: 0; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(20,22,24,.08), 0 2px 8px rgba(0,0,0,.08); }
 .brand-mark.logotile img { width: 100%; height: 100%; display: block; }
+/* hero: balanced, between the original and the compact pass */
+.hero { min-height: 740px; padding-top: 24px; }
+.hero-content { margin: 52px auto 36px; max-width: 720px; }
+.hero-badge { margin-bottom: 18px; }
+.hero-title { font-size: clamp(2.5rem, 4.9vw, 4rem); margin-bottom: 16px; }
+.hero-subtitle { font-size: 15.5px; margin-bottom: 26px; }
+.window-body { padding: 16px 16px 22px; gap: 14px; }
+.deal-card { padding: 10px 12px; margin-bottom: 8px; }
+.partner-col { padding-bottom: 26px; }
+@media (min-width: 1600px) { .hero { min-height: 800px; } .hero-content { margin-top: 64px; } }
