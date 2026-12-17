@@ -23,6 +23,7 @@
       <div class="nav-pills">
         <a href="#overview" class="active">Overview</a>
         <a href="#ecosystem">How it works</a>
+        <a href="#demo">Demo</a>
         <a href="/ladder">Ladder</a>
         <a href="/fuse">Fuse</a>
       </div>
@@ -106,6 +107,29 @@
             <div class="step-cell"><div class="step-num">03</div><div class="step-text">Contracts read the level</div><p class="step-sub">threatLevel() is the largest rung ever broken. A fuse, a lender or a market can act on it in the same transaction.</p></div>
           </div>
         </div></div>
+      </div>
+    </section>
+
+    <!-- DEMO: one short film per feature -->
+    <section id="demo" class="section-pad">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Demo</div>
+          <h2 class="section-title">See each part <span class="serif-italic">run.</span></h2>
+        </div>
+        <div class="filter-pills demo-tabs" role="tablist" aria-label="Demo films">
+          <button class="filter-pill active" role="tab" aria-selected="true" data-v="seed" type="button">Seed</button>
+          <button class="filter-pill" role="tab" aria-selected="false" data-v="ladder" type="button">Ladder</button>
+          <button class="filter-pill" role="tab" aria-selected="false" data-v="proof" type="button">Proof</button>
+          <button class="filter-pill" role="tab" aria-selected="false" data-v="level" type="button">Threat level</button>
+          <button class="filter-pill" role="tab" aria-selected="false" data-v="fuse" type="button">Fuse</button>
+          <button class="filter-pill" role="tab" aria-selected="false" data-v="site" type="button">Live site</button>
+        </div>
+        <div class="demo-frame">
+          <video id="demoVid" muted loop playsinline preload="none" poster="video/seed.jpg" aria-label="Demo film"><source src="video/seed.mp4" type="video/mp4"></video>
+          <button class="demo-play" id="demoPlay" type="button" aria-label="Play the demo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></button>
+        </div>
+        <p class="demo-cap" id="demoCap">Every prime, curve and point of all 14 locks comes from the hash of Bitcoin block #980,519.</p>
       </div>
     </section>
 

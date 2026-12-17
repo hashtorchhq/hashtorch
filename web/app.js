@@ -110,3 +110,30 @@
       ${pts.map(([x, y, r]) => `<circle class="pt${r.broken ? "" : " open"}" cx="${x}" cy="${y}" r="${r.broken ? 3.6 : 2.4}"><title>${r.n}-bit: ${r.broken ? "broken" : "holding"}</title></circle>`).join("")}</svg>`;
   };
 })();
+
+// ---------- demo films: one per feature; plays only while on screen, never on its own for reduced motion ----------
+(() => {
+  const vid = document.getElementById("demoVid"); if (!vid) return;
+  const cap = document.getElementById("demoCap"), play = document.getElementById("demoPlay");
+  const CAPS = {
+    seed: "Every prime, curve and point of all 14 locks comes from the hash of Bitcoin block #980,519. Nobody holds a key.",
+    ladder: "Fourteen locks from 40 to 256 bits. The four smallest fell to one laptop on purpose; every 8 bits after that is 16× more work.",
+    proof: "Pollard rho finds k. The solver commits, waits five blocks and reveals, and an earlier commit wins, so a copied key loses.",
+    level: "threatLevel() is the largest lock ever broken. No admin can set it, and it never goes down.",
+    fuse: "The 48-bit demo fuse blew on mainnet. qTSLA stays armed until the 128-bit lock breaks.",
+    site: "The ladder page, read live from Robinhood Chain: every lock, who broke it, when, and the key.",
+  };
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let seen = false;
+  const go = () => { if (still) { play.hidden = false; return; } vid.play().catch(() => { play.hidden = false; }); };
+  play.addEventListener("click", () => { play.hidden = true; vid.controls = still; vid.play().catch(() => {}); });
+  const tabs = document.querySelectorAll(".demo-tabs [data-v]");
+  tabs.forEach((b) => b.addEventListener("click", () => {
+    tabs.forEach((x) => { const on = x === b; x.classList.toggle("active", on); x.setAttribute("aria-selected", on ? "true" : "false"); });
+    const v = b.dataset.v; vid.classList.add("swap");
+    vid.poster = `video/${v}.jpg`; vid.src = `video/${v}.mp4`; cap.textContent = CAPS[v];
+    vid.addEventListener("loadeddata", () => vid.classList.remove("swap"), { once: true });
+    vid.load(); if (seen) go();
+  }));
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) { if (vid.preload === "none") { vid.preload = "auto"; vid.load(); } go(); } else vid.pause(); }, { threshold: .35 }).observe(vid);
+})();

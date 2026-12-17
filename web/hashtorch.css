@@ -263,3 +263,14 @@ a.soc:focus-visible { outline: 2px solid #138a4c; outline-offset: 2px; }
 .page-top .soc { color: #fff; background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.14); }
 .page-top a.soc:hover { background: rgba(255,255,255,.16); }
 @media (max-width: 640px) { .soc { width: 34px; height: 34px; } .nav-actions a.btn-white { display: none; } }
+/* demo films: one short loop per feature */
+.demo-tabs { margin: 8px 0 22px; }
+.demo-frame { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 9; background: #04120b; border: 1px solid rgba(20,22,24,.08); box-shadow: 0 30px 70px rgba(16,37,26,.18); }
+.demo-frame video { display: block; width: 100%; height: 100%; object-fit: cover; transition: opacity .25s ease; }
+.demo-frame video.swap { opacity: .25; }
+.demo-play { position: absolute; inset: 0; margin: auto; width: 72px; height: 72px; border-radius: 50%; border: 0; background: #fff; color: #10251a; cursor: pointer; display: grid; place-items: center; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+.demo-play svg { width: 26px; height: 26px; margin-left: 3px; }
+.demo-play[hidden] { display: none; }
+.demo-play:focus-visible, .demo-tabs .filter-pill:focus-visible { outline: 2px solid #138a4c; outline-offset: 3px; }
+.demo-cap { margin-top: 16px; max-width: 720px; font-size: 15px; line-height: 1.55; color: var(--ink-secondary); }
+@media (max-width: 640px) { .demo-tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; } .demo-tabs .filter-pill { flex: 0 0 auto; } .demo-frame { border-radius: 12px; } }

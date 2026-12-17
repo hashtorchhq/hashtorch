@@ -101,6 +101,16 @@ createServer(async (req, res) => {
     if (!st && !extname(file)) { st = await stat(file + ".html").catch(() => null); if (st) return send(res, 200, await readFile(file + ".html"), TYPES[".html"]); }
     if (!st) return send(res, 404, "not found", "text/plain");
     if (st.isDirectory()) { res.writeHead(301, { location: url.pathname + "/" }); return res.end(); }
+    if (extname(file) === ".mp4") {
+      // videos stream with byte ranges (Safari and iOS need them)
+      const size = st.size, m = /bytes=(\d*)-(\d*)/.exec(req.headers.range || "");
+      const base = { ...HEADERS, "content-type": "video/mp4", "accept-ranges": "bytes", "cache-control": "public, max-age=86400" };
+      if (!m) { res.writeHead(200, { ...base, "content-length": size }); return createReadStream(file).pipe(res); }
+      let a = m[1] === "" ? size - Number(m[2]) : Number(m[1]), b = m[1] !== "" && m[2] !== "" ? Number(m[2]) : size - 1;
+      if (!(a >= 0 && a <= b && b < size)) { res.writeHead(416, { ...base, "content-range": `bytes */${size}` }); return res.end(); }
+      res.writeHead(206, { ...base, "content-range": `bytes ${a}-${b}/${size}`, "content-length": b - a + 1 });
+      return createReadStream(file, { start: a, end: b }).pipe(res);
+    }
     send(res, 200, await readFile(file), TYPES[extname(file)] || "application/octet-stream");
   } catch (e) { send(res, 500, { error: String(e.message || e) }); }
 }).listen(PORT, process.env.HOST || undefined, () => console.log(`Hashtorch (${NET}) on http://localhost:${PORT}`));
