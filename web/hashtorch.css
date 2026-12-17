@@ -286,3 +286,13 @@ a.soc:focus-visible { outline: 2px solid #138a4c; outline-offset: 2px; }
   .flow-overlay { max-width: min(1520px, 76vw); }
 }
 @media (max-width: 640px) { .container { padding: 0 20px; } }
+/* symmetric top bar: brand and actions take equal side columns, so the pills sit at the exact center */
+.nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+.nav > .brand { justify-self: start; }
+.nav > .nav-pills { justify-self: center; }
+.nav > .nav-actions { justify-self: end; }
+@media (max-width: 900px) { .nav { grid-template-columns: 1fr auto; } }
+/* compact demo: the film keeps a readable size on wide screens */
+#demo .demo-frame, #demo .demo-cap { max-width: 1000px; margin-left: auto; margin-right: auto; }
+#demo .demo-cap { text-align: center; }
+#demo .demo-tabs { justify-content: center; }

@@ -93,7 +93,7 @@ function send(res, code, body, type = "application/json") {
 createServer(async (req, res) => {
   try {
     const url = new URL(req.url, "http://x");
-    if (url.pathname === "/api/state") return send(res, 200, await current());
+    if (url.pathname === "/api/state") return send(res, 200, url.searchParams.has("fresh") ? await withTimeout(refresh(), 20_000).catch(() => current()) : await current());
     if (url.pathname === "/api/ladder") return send(res, 200, await readFile(join(ROOT, "data/ladder.json")));
     let p = normalize(decodeURIComponent(url.pathname)).replace(/^(\.\.[/\\])+/, "");
     if (p.endsWith("/")) p += "index.html";
