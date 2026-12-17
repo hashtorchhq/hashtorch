@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kanari | The ladder</title>
-  <meta name="description" content="Every rung of the Kanari ladder, read live from Robinhood Chain: size, status, who broke it, the key, and the bounty." />
+  <title>Hashtorch | The ladder</title>
+  <meta name="description" content="Every rung of the Hashtorch ladder, read live from Robinhood Chain: size, status, who broke it, the key, and the bounty." />
   <link rel="icon" href="/favicon.ico" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="altura.css" /><link rel="stylesheet" href="kanari.css" />
+  <link rel="stylesheet" href="altura.css" /><link rel="stylesheet" href="hashtorch.css" />
 </head>
 <body>
   <header class="page-top">
     <nav class="nav">
-      <a href="/" class="brand"><span class="brand-mark"><img src="img/logo-64.png" alt="" /></span><span>Kanari</span></a>
+      <a href="/" class="brand"><span class="brand-mark"><img src="img/logo-64.png" alt="" /></span><span>Hashtorch</span></a>
       <div class="nav-pills"><a href="/">Overview</a><a href="/#ecosystem">How it works</a><a href="/ladder" class="active">Ladder</a><a href="/fuse">Fuse</a></div>
       <div class="nav-actions"><a class="btn-white" href="/fuse">Open the fuse</a></div>
     </nav>
@@ -58,14 +58,14 @@
           <div class="verify">
             <h3 class="card-title">The seed</h3>
             <div class="addr-list" id="seedList"></div>
-            <pre># tools/curves.py in the Kanari source, Python 3 + pycryptodomex
+            <pre># tools/curves.py in the Hashtorch source, Python 3 + pycryptodomex
 python3 curves.py &lt;seed&gt; 40,48,56,64,72,80,96,112,128,144,160,192,224,256
 # same p, b, N, G, Q as /api/ladder and the contract</pre>
           </div>
           <div class="verify">
             <h3 class="card-title">Read it from a contract</h3>
             <div class="addr-list" id="addrList"></div>
-            <pre>interface IKanari {
+            <pre>interface IHashtorch {
   function threatLevel() external view returns (uint256); // largest n ever broken
   function brokenAt(uint256 n) external view returns (uint256); // timestamp, 0 if holding
 }</pre>
@@ -78,8 +78,8 @@ python3 curves.py &lt;seed&gt; 40,48,56,64,72,80,96,112,128,144,160,192,224,256
   <footer>
     <div class="footer-wordmark-stage" style="height:220px">
       <img src="img/footer.jpg" alt="" />
-      <div class="giant-wordmark">kanari</div>
-      <div class="footer-meta"><span>© 2026 Kanari. Not audited.</span><span id="ftStatus">● Reading the chain</span></div>
+      <div class="giant-wordmark">hashtorch</div>
+      <div class="footer-meta"><span>© 2026 Hashtorch. Not audited.</span><span id="ftStatus">● Reading the chain</span></div>
     </div>
   </footer>
   <script src="ladder.js"></script>

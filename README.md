@@ -1,4 +1,6 @@
-# Kanari
+# Hashtorch
+
+*The contracts keep the project's working name, Kanari (KanariLadder), because deployed and verified contracts cannot be renamed.*
 
 A quantum alarm that can't be faked, and stock tokens that lock themselves when it rings.
 

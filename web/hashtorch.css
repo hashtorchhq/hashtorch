@@ -1,4 +1,4 @@
-/* Kanari additions on top of the Altura base (altura.css). Same tokens, same hairline frames. */
+/* Hashtorch additions on top of the Altura base (altura.css). Same tokens, same hairline frames. */
 a { color: inherit; }
 a.btn-dark, a.btn-glass, a.btn-white, a.btn-outline { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .btn-dark, .btn-glass, .btn-white, .btn-outline, .filter-pill { transition: transform .12s ease, background .2s ease, opacity .2s ease; }
@@ -106,3 +106,4 @@ footer { overflow: hidden; }
 .hero .btn-glass { color: var(--ink-primary); background: rgba(255,255,255,.6); border-color: rgba(255,255,255,.8); }
 .hero .btn-glass:hover { background: rgba(255,255,255,.8); }
 .flow-showcase .glass-node { background: rgba(20, 22, 24, .38); border-color: rgba(255, 255, 255, .35); }
+.giant-wordmark { font-size: clamp(3.6rem, 15vw, 12rem); }

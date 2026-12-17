@@ -1,4 +1,4 @@
-// Kanari landing: every number on the page comes from /api/state (the ladder and the fuses, read from the chain).
+// Hashtorch landing: every number on the page comes from /api/state (the ladder and the fuses, read from the chain).
 (() => {
   const $ = (s) => document.querySelector(s);
   const short = (a) => a ? a.slice(0, 6) + "…" + a.slice(-4) : "";

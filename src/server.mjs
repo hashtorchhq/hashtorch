@@ -1,4 +1,4 @@
-// Kanari site + API. node src/server.mjs  ->  http://localhost:5962
+// Hashtorch site + API. node src/server.mjs  ->  http://localhost:5962
 // /api/state : the ladder and the fuses read live from the chain (mainnet when data/deploy-mainnet.json exists, else local)
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
@@ -14,7 +14,7 @@ const { ethers } = createRequire(join(ROOT, "engine", "package.json"))("ethers")
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".ico": "image/x-icon", ".mp4": "video/mp4" };
 const HEADERS = {
   "x-content-type-options": "nosniff", "referrer-policy": "strict-origin-when-cross-origin",
-  "content-security-policy": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://rpc.mainnet.chain.robinhood.com http://127.0.0.1:8547; frame-ancestors 'none'",
+  "content-security-policy": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://rpc.mainnet.chain.robinhood.com; frame-ancestors 'none'",
 };
 
 const NET = existsSync(join(ROOT, "data/deploy-mainnet.json")) ? "mainnet" : "local";
@@ -79,4 +79,4 @@ createServer(async (req, res) => {
     if (st.isDirectory()) { res.writeHead(301, { location: url.pathname + "/" }); return res.end(); }
     send(res, 200, await readFile(file), TYPES[extname(file)] || "application/octet-stream");
   } catch (e) { send(res, 500, { error: String(e.message || e) }); }
-}).listen(PORT, process.env.HOST || undefined, () => console.log(`Kanari (${NET}) on http://localhost:${PORT}`));
+}).listen(PORT, process.env.HOST || undefined, () => console.log(`Hashtorch (${NET}) on http://localhost:${PORT}`));

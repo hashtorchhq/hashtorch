@@ -1,4 +1,4 @@
-// Kanari fuse app. Reads /api/state for the public picture; writes go through the visitor's own wallet (window.ethereum).
+// Hashtorch fuse app. Reads /api/state for the public picture; writes go through the visitor's own wallet (window.ethereum).
 // Secrets are made and kept in this browser; only keccak256(abi.encode(secret)) is ever sent.
 (() => {
   const $ = (s) => document.querySelector(s);
@@ -14,7 +14,7 @@
   const fuse = () => S.fuses.find((f) => f.key === pick);
   const isHex32 = (s) => /^0x[0-9a-fA-F]{64}$/.test(s || "");
   const download = (name, text) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "text/plain" })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
-  const newSecret = (label) => { const s = E.hexlify(E.randomBytes(32)); download(`kanari-${fuse().symbol}-${label}-secret.txt`, `Kanari ${fuse().symbol} secret (${label})\nfuse ${fuse().address}\nsecret ${s}\nlock   ${lockFor(s)}\nKeep this offline. Anyone with it can move a fused balance after the fuse blows.\n`); return s; };
+  const newSecret = (label) => { const s = E.hexlify(E.randomBytes(32)); download(`hashtorch-${fuse().symbol}-${label}-secret.txt`, `Hashtorch ${fuse().symbol} secret (${label})\nfuse ${fuse().address}\nsecret ${s}\nlock   ${lockFor(s)}\nKeep this offline. Anyone with it can move a fused balance after the fuse blows.\n`); return s; };
 
   async function loadState() {
     try { S = await (await fetch("/api/state")).json(); } catch { return; }
@@ -77,7 +77,7 @@
   act("#blow", "#blowOut", async () => { const tx = await need().blow(); await tx.wait(); return "Fuse blown · tx " + tx.hash.slice(0, 12) + "…"; });
 
   // after the fuse: the move parameters are kept in this browser between the three steps
-  const KEY = () => `kanari-move-${fuse().address}-${me}`;
+  const KEY = () => `hashtorch-move-${fuse().address}-${me}`;
   act("#mCommit", "#moveOut", async () => {
     need();
     const secret = $("#mSecret").value.trim(), to = $("#mTo").value.trim(), amt = E.parseEther($("#mAmt").value.trim() || "0"), exit = $("#mExit").checked;

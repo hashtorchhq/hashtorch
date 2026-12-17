@@ -1,4 +1,4 @@
-// Kanari ladder page: rows from /api/state, read live from the chain.
+// Hashtorch ladder page: rows from /api/state, read live from the chain.
 (() => {
   const $ = (s) => document.querySelector(s);
   const short = (a, n = 6) => a ? a.slice(0, n) + "…" + a.slice(-4) : "";
