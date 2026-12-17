@@ -4,6 +4,8 @@
 
 A quantum alarm that can't be faked, and stock tokens that lock themselves when it rings.
 
+[hashtorch.com](https://hashtorch.com) · [The ladder](https://hashtorch.com/ladder) · [The fuse](https://hashtorch.com/fuse) · [Live state](https://hashtorch.com/api/state)
+
 **KanariLadder** is a ladder of discrete-log locks on toy elliptic curves (y² = x³ + b, the secp256k1 family), one per size
 from 40 to 256 bits. Every curve and both points of every rung come from keccak256 of a public seed, the hash of Bitcoin block
 #980,519, so nobody, the deployer included, knows any key. Whoever proves k with k·G = Q breaks the rung, and `threatLevel()`
@@ -17,9 +19,9 @@ whose hash the holder registered while keys were still safe.
 
 | Contract | Address | Sourcify |
 |---|---|---|
-| KanariLadder | `0x884b25FEfB276C40aAc1d847d626cfa513da4c8a` | exact match |
-| qTSLA, 128-bit fuse | `0x80FbE81a3C7F4fd9651a9Ec0471fdC44d5a82817` | exact match |
-| qTSLAd, 48-bit demo fuse | `0xe2E8105A7D3530944E88eC2e9F2Dad60408fC177` | exact match |
+| KanariLadder | [`0x884b25FEfB276C40aAc1d847d626cfa513da4c8a`](https://robinhoodchain.blockscout.com/address/0x884b25FEfB276C40aAc1d847d626cfa513da4c8a) | [exact match](https://repo.sourcify.dev/4663/0x884b25FEfB276C40aAc1d847d626cfa513da4c8a) |
+| qTSLA, 128-bit fuse | [`0x80FbE81a3C7F4fd9651a9Ec0471fdC44d5a82817`](https://robinhoodchain.blockscout.com/address/0x80FbE81a3C7F4fd9651a9Ec0471fdC44d5a82817) | [exact match](https://repo.sourcify.dev/4663/0x80FbE81a3C7F4fd9651a9Ec0471fdC44d5a82817) |
+| qTSLAd, 48-bit demo fuse | [`0xe2E8105A7D3530944E88eC2e9F2Dad60408fC177`](https://robinhoodchain.blockscout.com/address/0xe2E8105A7D3530944E88eC2e9F2Dad60408fC177) | [exact match](https://repo.sourcify.dev/4663/0xe2E8105A7D3530944E88eC2e9F2Dad60408fC177) |
 
 The 40, 48, 56 and 64-bit rungs were broken on mainnet with the bundled solver (Pollard rho on one laptop: 0.6 s, 0.7 s, 3 s
 and 44 s), so `threatLevel()` reads 64 and the demo fuse qTSLAd has blown. qTSLA, at 128 bits, is armed.
@@ -38,6 +40,15 @@ first valid reveal an earlier commit of the same key takes over, so a key copied
     engine/              contracts, tests (npx hardhat test), deploy and solve scripts
     data/ladder.json     every rung's p, b, N, G, Q and counters
     web/, src/server.mjs the site (Altura layout) and its API
+
+## Check it yourself
+
+    pip install pycryptodomex
+    python3 tools/curves.py 0x000000000000000000004bd613d77291641361542468cc12ee1cbca186b73787 40,48,56,64
+    cc -O3 -march=native -pthread -o rho tools/rho.c
+    cd engine && npm install && npx hardhat test
+
+The first command prints the same p, b, N, G and Q as `data/ladder.json` and the contract.
 
 ## Limits
 
