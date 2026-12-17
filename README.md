@@ -26,6 +26,13 @@ whose hash the holder registered while keys were still safe.
 The 40, 48, 56 and 64-bit rungs were broken on mainnet with the bundled solver (Pollard rho on one laptop: 0.6 s, 0.7 s, 3 s
 and 44 s), so `threatLevel()` reads 64 and the demo fuse qTSLAd has blown. qTSLA, at 128 bits, is armed.
 
+These four breaks are classical calibration, made by the deployer on purpose; nothing quantum has been measured.
+The quantum signal starts at the 128-bit rung, where qTSLA's fuse sits.
+
+Proof that a fuse really locks, live on mainnet (`/api/state` runs the same calls): `transfer(0x…dEaD, 0)` on qTSLA is
+accepted, while on the blown qTSLAd it reverts with `fuse blown: use commitMove`. qTSLAd was blown in
+[`0x1dc9…7e59`](https://robinhoodchain.blockscout.com/tx/0x1dc9669a48f647d02443d75b0b75f2754700be348aa560644207458d0c4a7e59).
+
 ## What the contract checks before it accepts a rung
 
 p is re-derived from the seed and must be prime and 7 mod 12; N must be prime, inside the Hasse bound, not equal to p

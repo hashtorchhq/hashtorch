@@ -32,7 +32,9 @@
     $("#fDesc").textContent = f.blown ? `Blown at threatLevel ${f.blownLevel}. Signatures alone no longer move ${f.symbol}; the secret flow below does.`
       : `Armed. It blows when threatLevel() reaches ${f.threshold} bits (now ${S.threatLevel}).`;
     const link = (a) => S.explorer ? `<a href="${S.explorer}/address/${a}" target="_blank" rel="noopener">${a.slice(0, 6)}…${a.slice(-4)}</a>` : a.slice(0, 10) + "…";
-    $("#fKv").innerHTML = [["Status", f.blown ? "blown" : "armed"], ["Threshold", f.threshold + " bits"], ["Ladder now", S.threatLevel + " bits"], ["Delay / window", `${f.delay} / ${f.window} blocks`], ["Wrapped", f.supply.toLocaleString("en-US", { maximumFractionDigits: 6 }) + " TSLA"], ["Contract", link(f.address)]]
+    $("#fKv").innerHTML = [["Status", f.blown ? "blown" : "armed"], ["Threshold", f.threshold + " bits"], ["Ladder now", S.threatLevel + " bits"], ["Delay / window", `${f.delay} / ${f.window} blocks`], ["Wrapped", f.supply.toLocaleString("en-US", { maximumFractionDigits: 6 }) + " TSLA"], ["Contract", link(f.address)],
+      ...(f.check ? [["Live check", f.check.ok ? "transfer() accepted: plain ERC-20 while armed" : `transfer() rejected on chain: \u201c${f.check.reason}\u201d`]] : []),
+      ...(f.blownTx && S.explorer ? [["Blown in", `<a href="${S.explorer}/tx/${f.blownTx}" target="_blank" rel="noopener">${f.blownTx.slice(0, 10)}…${f.blownTx.slice(-4)}</a>`]] : [])]
       .map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
     document.querySelectorAll('[data-phase="armed"]').forEach((el) => el.style.display = f.blown ? "none" : "");
     document.querySelectorAll('[data-phase="blown"]').forEach((el) => el.style.display = f.blown ? "" : "none");

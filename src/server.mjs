@@ -46,6 +46,19 @@ async function scanLogs(latest) {
   for (const l of logs) { const e = LI.parseLog(l); if (e?.name === "Broken") brokenTx[Number(e.args.n)] = l.transactionHash; }
   scannedTo = latest;
 }
+// Live proof that a fuse really locks: simulate transfer(dead, 0) from the deployer on each fuse. An armed fuse accepts it;
+// a blown fuse rejects it with "fuse blown: use commitMove". Plus the transaction that blew each fuse, found once in its logs.
+const DEAD = "0x000000000000000000000000000000000000dEaD", blownTx = {};
+const FT = new ethers.Interface(["function transfer(address,uint256) returns (bool)"]);
+async function fuseCheck(address) {
+  try { await provider.call({ to: address, from: DEP.deployer || DEAD, data: FT.encodeFunctionData("transfer", [DEAD, 0]) }); return { call: "transfer(0x…dEaD, 0)", ok: true }; }
+  catch (e) { const d = e.data || e.info?.error?.data; let reason = e.reason || e.shortMessage || "reverted"; try { reason = ethers.AbiCoder.defaultAbiCoder().decode(["string"], "0x" + d.slice(10))[0]; } catch {} return { call: "transfer(0x…dEaD, 0)", ok: false, reason }; }
+}
+async function findBlown(address, latest) {
+  if (blownTx[address] !== undefined) return blownTx[address];
+  const logs = await provider.getLogs({ address, topics: [FI.getEvent("Blown").topicHash], fromBlock: DEP.ladderBlock || 0, toBlock: latest }).catch(() => null);
+  if (logs === null) return null; blownTx[address] = logs[0]?.transactionHash || null; if (!blownTx[address]) delete blownTx[address]; return logs[0]?.transactionHash || null;
+}
 async function readState() {
   const calls = [{ target: DEP.ladder, allowFailure: false, callData: LI.encodeFunctionData("threatLevel") },
     ...SIZES.map((n) => ({ target: DEP.ladder, allowFailure: false, callData: LI.encodeFunctionData("rung", [n]) })),
@@ -66,9 +79,10 @@ async function readState() {
   let k = 1 + SIZES.length;
   const fuses = FUSES.map(([key, address]) => {
     const v = Object.fromEntries(FUSE_FIELDS.map((f) => [f, dec(FI, f, k++)[0]]));
-    return { key, address, name: v.name, symbol: v.symbol, blown: v.blown, blownAt: Number(v.blownAt) || null, blownLevel: Number(v.blownLevel) || null,
+    return { key, address, name: v.name, symbol: v.symbol, blown: v.blown, blownTx: null, check: null, blownAt: Number(v.blownAt) || null, blownLevel: Number(v.blownLevel) || null,
       threshold: Number(v.threshold), delay: Number(v.delay), window: Number(v.window), supply: Number(ethers.formatUnits(v.totalSupply, 18)) };
   });
+  await Promise.all(fuses.map(async (f) => { f.check = await fuseCheck(f.address); if (f.blown) f.blownTx = await findBlown(f.address, block.number); }));
   return { network: NET, chainId: DEP.chainId, explorer: EXPLORER, seed: DEP.seed, source: DEP.source, addresses: { ladder: DEP.ladder, qTSLA: DEP.qTSLA, qTSLAd: DEP.qTSLAd, tsla: DEP.tsla, usdg: DEP.usdg },
     threatLevel: Number(level), block: { number: block.number, time: block.timestamp }, rungs, fuses, readAt: Date.now() };
 }
