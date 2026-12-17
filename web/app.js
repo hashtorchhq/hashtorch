@@ -45,6 +45,7 @@
     const demo = s.fuses.find((f) => f.key === "qTSLAd"), real = s.fuses.find((f) => f.key === "qTSLA");
     if (demo) $("#flowDemo").textContent = demo.blown ? `${demo.symbol} fuse blown at ${demo.blownLevel} bits` : `${demo.symbol} armed at ${demo.threshold} bits`;
     if (real) { $("#flowReal").textContent = real.blown ? `${real.symbol} fuse blown` : `${real.symbol} armed at ${real.threshold} bits`; $("#fuseState").textContent = real.blown ? "blown" : "armed"; }
+    window.__drawChart && window.__drawChart(s.rungs); window.__drawFlow && window.__drawFlow();
     $("#ladderStrip").innerHTML = s.rungs.map((r) => `<div class="rung-chip${r.broken ? " br" : ""}">${r.n}<small>${r.broken ? "broken" : "holding"}</small></div>`).join("");
     $("#bentoLevel").textContent = `${s.threatLevel} bits`; $("#bentoFill").style.width = pct(s.threatLevel || 40) + "%"; $("#bentoThumb").style.left = pct(s.threatLevel || 40) + "%";
     if (top && top.solver) $("#commitLine").textContent = `${top.n}-bit: k = ${top.key.length > 24 ? top.key.slice(0, 24) + "…" : top.key}`;
@@ -54,4 +55,56 @@
     $("#ftStatus").textContent = `● ${broken.length} of ${s.rungs.length} rungs broken · block ${s.block.number.toLocaleString("en-US")}`;
   }
   load(); setInterval(() => { if (!document.hidden) load(); }, 20000);
+})();
+
+// ---------- Altura details: radial dots, flow connectors, work chart ----------
+(() => {
+  const dots = document.getElementById("dots");
+  if (dots) dots.innerHTML = Array.from({ length: 7 }, (_, i) => { const a = (i / 8) * Math.PI * 2 - Math.PI / 2; return `<i style="left:${21.5 + Math.cos(a) * 19}px;top:${21.5 + Math.sin(a) * 19}px"></i>`; }).join("");
+
+  // connectors: every left pill merges into the core tile; the core tile branches out to every right pill
+  const svg = document.getElementById("flowLines");
+  function draw() {
+    if (!svg) return;
+    const box = svg.getBoundingClientRect(), core = document.querySelector(".core-tile-wrap").getBoundingClientRect();
+    if (!box.width) return;
+    const P = (x, y) => [x - box.left, y - box.top];
+    const [cl, cy] = P(core.left, core.top + core.height / 2), [cr] = P(core.right, 0);
+    const lefts = [...document.querySelectorAll(".pill-stack.left .glass-node")].map((n) => n.getBoundingClientRect());
+    const rights = [...document.querySelectorAll(".pill-stack.right .glass-node")].map((n) => n.getBoundingClientRect());
+    const r = 10, out = [], pts = [];
+    const mx = (cl + Math.max(...lefts.map((b) => P(b.right, 0)[0]))) / 2;
+    for (const b of lefts) {
+      const [x, y] = P(b.right, b.top + b.height / 2), dy = cy - y, s = Math.sign(dy) || 1;
+      out.push(Math.abs(dy) < 1 ? `M${x},${y} H${cl}` : `M${x},${y} H${mx - r} Q${mx},${y} ${mx},${y + s * r} V${cy - s * r} Q${mx},${cy} ${mx + r},${cy} H${cl}`);
+      pts.push([x, y], [(x + mx) / 2, y]);
+    }
+    const mr = (cr + Math.min(...rights.map((b) => P(b.left, 0)[0]))) / 2;
+    for (const b of rights) {
+      const [x, y] = P(b.left, b.top + b.height / 2), dy = y - cy, s = Math.sign(dy) || 1;
+      out.push(Math.abs(dy) < 1 ? `M${cr},${cy} H${x}` : `M${cr},${cy} H${mr - r} Q${mr},${cy} ${mr},${cy + s * r} V${y - s * r} Q${mr},${y} ${mr + r},${y} H${x}`);
+      pts.push([x, y], [(mr + x) / 2, y]);
+    }
+    pts.push([mx, cy], [mr, cy]);
+    svg.innerHTML = out.map((d) => `<path d="${d}"/>`).join("") + pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.6"/>`).join("")
+      + `<circle class="ring" cx="${cl}" cy="${cy}" r="5"/><circle class="ring" cx="${cr}" cy="${cy}" r="5"/>`;
+  }
+  addEventListener("resize", draw); addEventListener("load", draw); setTimeout(draw, 300);
+  window.__drawFlow = draw;
+
+  // work chart: x = rung size, y = log2 of the rho work (n/2); lit points are broken rungs
+  window.__drawChart = (rungs) => {
+    const el = document.getElementById("chart"); if (!el || !rungs?.length) return;
+    const W = el.clientWidth || 360, H = el.clientHeight || 170, L = 26, B = 16;
+    const xs = (n) => L + (n - 40) / (256 - 40) * (W - L - 6), ys = (v) => (H - B) - (v - 0) / (128 - 0) * (H - B - 8);
+    const pts = rungs.map((r) => [xs(r.n), ys(r.n / 2), r]);
+    let d = `M${pts[0][0]},${pts[0][1]}`;
+    for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], cx = (x0 + x1) / 2; d += ` C${cx},${y0} ${cx},${y1} ${x1},${y1}`; }
+    const area = d + ` L${pts.at(-1)[0]},${H - B} L${pts[0][0]},${H - B} Z`;
+    const grid = [0, 32, 64, 96, 128].map((v) => `<line x1="${L}" x2="${W}" y1="${ys(v)}" y2="${ys(v)}"/>`).join("") + [40, 96, 160, 224].map((n) => `<line y1="8" y2="${H - B}" x1="${xs(n)}" x2="${xs(n)}"/>`).join("");
+    const axis = [0, 32, 64, 96, 128].map((v) => `<text x="0" y="${ys(v) + 3}">2^${v}</text>`).join("") + [40, 128, 256].map((n) => `<text x="${xs(n) - 8}" y="${H - 2}">${n}-bit</text>`).join("");
+    el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="rgba(246,227,181,.45)"/><stop offset="1" stop-color="rgba(246,227,181,0)"/></linearGradient></defs>
+      <g class="grid">${grid}</g><g class="axis">${axis}</g><path class="area" d="${area}"/><path class="line" d="${d}"/>
+      ${pts.map(([x, y, r]) => `<circle class="pt${r.broken ? "" : " open"}" cx="${x}" cy="${y}" r="${r.broken ? 3.6 : 2.4}"><title>${r.n}-bit: ${r.broken ? "broken" : "holding"}</title></circle>`).join("")}</svg>`;
+  };
 })();

@@ -105,3 +105,92 @@ footer { overflow: hidden; }
 .hero .btn-glass:hover { background: rgba(255,255,255,.8); }
 .flow-showcase .glass-node { background: rgba(20, 22, 24, .38); border-color: rgba(255, 255, 255, .35); }
 .giant-wordmark { font-size: clamp(3.6rem, 15vw, 12rem); }
+
+/* ===== fidelity pass: match the Altura reference render ===== */
+.hero-title { font-weight: 500; letter-spacing: -0.04em; }
+.section-title { font-weight: 500; letter-spacing: -0.035em; }
+.hero-scrim { background: linear-gradient(180deg, rgba(250, 244, 228, .38) 0%, rgba(250, 244, 228, .30) 38%, rgba(20, 28, 14, .05) 70%, rgba(20, 28, 14, .18) 100%); }
+.nav-pills { border-radius: 10px; padding: 4px; background: rgba(255,255,255,.18); }
+.nav-pills a { border-radius: 7px; }
+.btn-white, .btn-dark, .btn-glass, .btn-outline { border-radius: 8px; }
+.hero .btn-white.cta { padding: 11px 14px 11px 20px; font-size: 13.5px; box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+.cta .arrow { width: 20px; height: 20px; border-radius: 50%; background: var(--bg-dark); color: #fff; display: inline-grid; place-items: center; font-size: 11px; }
+.hero .btn-glass { border-radius: 8px; color: #fff; background: rgba(255,255,255,.22); border-color: rgba(255,255,255,.45); }
+.hero .btn-glass:hover { background: rgba(255,255,255,.34); }
+.partner-col span { display: inline-flex; align-items: center; gap: 8px; font-size: 16px; text-shadow: 0 1px 8px rgba(0,0,0,.25); }
+.partner-col svg { width: 20px; height: 20px; }
+.workspace-window { border-radius: 12px 12px 0 0; box-shadow: 0 0 0 6px rgba(255,255,255,.35), 0 24px 60px rgba(0,0,0,.22); }
+.win-nav-item { display: flex; align-items: center; gap: 8px; }
+.win-nav-item svg { width: 14px; height: 14px; opacity: .8; }
+.win-nav-item.active { background: #fff; box-shadow: 0 0 0 1px #ecebe6; }
+
+/* flow: image inset in the frame, connectors drawn over it */
+.flow-showcase { margin: 26px 26px 0; height: 330px; }
+.glass-node { border-radius: 8px; padding: 8px 14px; background: rgba(255,255,255,.2); border-color: rgba(255,255,255,.5); backdrop-filter: blur(8px); }
+.flow-showcase .glass-node { background: rgba(255,255,255,.2); border-color: rgba(255,255,255,.5); }
+.glass-node svg { width: 15px; height: 15px; flex: none; }
+.flow-lines { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: visible; }
+.flow-lines path { fill: none; stroke: rgba(255, 252, 240, .92); stroke-width: 1.6; filter: drop-shadow(0 0 3px rgba(255, 236, 190, .9)); }
+.flow-lines circle { fill: #fff8e4; filter: drop-shadow(0 0 4px rgba(255, 220, 150, 1)); }
+.flow-lines circle.ring { fill: none; stroke: rgba(255, 236, 190, .95); stroke-width: 1.5; }
+.flow-overlay { gap: 0; }
+.pill-stack.left { gap: 18px; } .pill-stack.right { gap: 22px; }
+.core-tile-wrap { border: 1px solid rgba(255,255,255,.7); padding: 12px; }
+.core-tile-wrap::before, .core-tile-wrap::after { content: ""; position: absolute; width: 5px; height: 5px; background: #fff; }
+.core-tile-wrap::before { top: -3px; left: -3px; } .core-tile-wrap::after { bottom: -3px; right: -3px; }
+.core-tile { border-radius: 4px; }
+.radial-dots { border: 0; position: relative; width: 52px; height: 52px; }
+.radial-dots i { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--ink-primary); }
+.steps-grid { margin-top: 26px; border-top: 1px solid var(--hairline); }
+.step-text { font-weight: 500; }
+
+/* bento: inset image, glass cards, live chart, ticks */
+.bento-stage { margin: 26px; padding: 44px 13%; min-height: 0; gap: 18px; }
+.glass-bento { background: rgba(58, 64, 40, .42); border: 1px solid rgba(255,255,255,.2); border-radius: 14px; padding: 20px 22px; backdrop-filter: blur(14px); }
+.glass-bento .card-title { font-weight: 500; font-size: 16px; }
+.chart { position: relative; margin-top: 18px; height: 170px; }
+.chart svg { width: 100%; height: 100%; overflow: visible; }
+.chart .grid line { stroke: rgba(255,255,255,.12); }
+.chart .axis text { fill: rgba(255,255,255,.55); font: 500 9px var(--font-sans); }
+.chart .area { fill: url(#areaFill); }
+.chart .line { fill: none; stroke: #f6e3b5; stroke-width: 2; filter: drop-shadow(0 0 4px rgba(246, 227, 181, .9)); }
+.chart .pt { fill: #fff7df; filter: drop-shadow(0 0 5px rgba(255, 230, 170, 1)); }
+.chart .pt.open { fill: rgba(255,255,255,.35); filter: none; }
+.prompt-bar { border-radius: 12px; }
+.ticks { display: flex; justify-content: space-between; margin-top: 14px; height: 8px; }
+.ticks i { width: 1px; height: 6px; background: rgba(255,255,255,.35); }
+.slider-track { margin-top: 6px; background: rgba(255,255,255,.18); }
+.slider-thumb { box-shadow: 0 0 0 5px rgba(232, 184, 109, .35), 0 0 14px rgba(255, 220, 150, .9); }
+.ladder-strip { display: none; }
+
+/* cards and footer */
+.feature-card { border-radius: 12px; }
+.thumb-box { border-radius: 10px; }
+.filter-pill { border-radius: 999px; }
+footer .footer-upper { position: relative; }
+/* readability over the bright sky */
+.hero .brand { color: var(--ink-primary); }
+.hero .brand-mark { background: var(--ink-primary); color: #fff; }
+.hero .nav-pills { background: rgba(255,255,255,.45); border-color: rgba(255,255,255,.7); }
+.hero .nav-pills a { color: var(--ink-secondary); }
+.hero .nav-pills a.active { color: var(--ink-primary); background: #fff; }
+.hero .btn-glass { color: var(--ink-primary); background: rgba(255,255,255,.5); border-color: rgba(255,255,255,.8); }
+.hero .btn-glass:hover { background: rgba(255,255,255,.7); }
+.hero-subtitle { color: #1f2326; text-shadow: 0 0 18px rgba(250, 244, 228, .9); }
+.partner-col { gap: 18px; white-space: nowrap; }
+.partner-col span { font-size: 15px; }
+.chart { height: 228px; }
+.prompt-bar .mono-line { font-size: 12.5px; }
+.prompt-footer { gap: 10px; }
+.prompt-footer > span:first-child { font-size: 12.5px; }
+.talk-pill { white-space: nowrap; flex: none; }
+@media (max-width: 900px) {
+  .flow-showcase { height: auto; margin: 16px 16px 0; padding: 28px 0; }
+  .flow-lines { display: none; }
+  .flow-overlay { grid-template-columns: 1fr; justify-items: center; gap: 22px; }
+  .pill-stack.left, .pill-stack.right { align-items: center; gap: 10px; }
+  .glass-node { background: rgba(20, 22, 24, .38) !important; }
+  .bento-stage { margin: 16px; padding: 18px; }
+  .chart { height: 190px; }
+  .steps-grid { margin-top: 16px; }
+}

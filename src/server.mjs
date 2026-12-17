@@ -32,34 +32,54 @@ const FUSE_ABI = ["function blown() view returns (bool)", "function blownAt() vi
   "function delay() view returns (uint256)", "function window() view returns (uint256)", "function totalSupply() view returns (uint256)", "function symbol() view returns (string)", "function name() view returns (string)",
   "event Blown(uint256 level, uint256 at)"];
 
+// Every read is ONE eth_call through Multicall3 (the public RPC is slow with many parallel or batched calls),
+// plus an incremental log scan for the Broken events.
+const MC3 = new ethers.Contract("0xcA11bde05977b3631167028862bE2a173976CA11", ["function aggregate3((address target,bool allowFailure,bytes callData)[] calls) view returns ((bool success,bytes returnData)[])"], provider);
+const LI = new ethers.Interface(LADDER_ABI), FI = new ethers.Interface(FUSE_ABI);
+const SIZES = LADDER.rungs.map((r) => r.n);
+const FUSES = [["qTSLA", DEP.qTSLA], ["qTSLAd", DEP.qTSLAd]].filter(([, a]) => a);
+const FUSE_FIELDS = ["blown", "blownAt", "blownLevel", "threshold", "delay", "window", "totalSupply", "symbol", "name"];
+const brokenTx = {}; let scannedTo = (DEP.ladderBlock || 0) - 1;
+async function scanLogs(latest) {
+  if (latest <= scannedTo) return;
+  const logs = await provider.getLogs({ address: DEP.ladder, fromBlock: scannedTo + 1, toBlock: latest });
+  for (const l of logs) { const e = LI.parseLog(l); if (e?.name === "Broken") brokenTx[Number(e.args.n)] = l.transactionHash; }
+  scannedTo = latest;
+}
 async function readState() {
-  const L = new ethers.Contract(DEP.ladder, LADDER_ABI, provider);
-  const [level, count, block] = await Promise.all([L.threatLevel(), L.rungCount(), provider.getBlock("latest")]);
-  const ns = await Promise.all(Array.from({ length: Number(count) }, (_, i) => L.sizes(i)));
-  const rs = await Promise.all(ns.map((n) => L.rung(n)));
-  const logs = await provider.getLogs({ address: DEP.ladder, fromBlock: DEP.ladderBlock || 0, toBlock: "latest" }).catch(() => []);
-  const iface = new ethers.Interface(LADDER_ABI), brokenTx = {};
-  for (const l of logs) { const e = iface.parseLog(l); if (e?.name === "Broken") brokenTx[Number(e.args.n)] = l.transactionHash; }
-  const rungs = ns.map((n, i) => {
-    const r = rs[i], N = Number(n), meta = LADDER.rungs.find((x) => x.n === N);
+  const calls = [{ target: DEP.ladder, allowFailure: false, callData: LI.encodeFunctionData("threatLevel") },
+    ...SIZES.map((n) => ({ target: DEP.ladder, allowFailure: false, callData: LI.encodeFunctionData("rung", [n]) })),
+    ...FUSES.flatMap(([, a]) => FUSE_FIELDS.map((f) => ({ target: a, allowFailure: false, callData: FI.encodeFunctionData(f) })))];
+  const [res, block] = await Promise.all([MC3.aggregate3(calls), provider.getBlock("latest")]);
+  await scanLogs(block.number).catch(() => {});
+  const dec = (iface, fn, i) => iface.decodeFunctionResult(fn, res[i].returnData);
+  const level = dec(LI, "threatLevel", 0)[0];
+  const rungs = SIZES.map((N, i) => {
+    const r = dec(LI, "rung", 1 + i)[0], meta = LADDER.rungs.find((x) => x.n === N), open = r.solver === ethers.ZeroAddress;
     return { n: N, p: "0x" + r.p.toString(16), N: "0x" + r.N.toString(16), G: ["0x" + r.gx.toString(16), "0x" + r.gy.toString(16)], Q: ["0x" + r.qx.toString(16), "0x" + r.qy.toString(16)],
       ctr: meta ? { p: meta.pctr, b: meta.bctr, G: meta.gctr, Q: meta.qctr } : null,
-      broken: r.solver !== ethers.ZeroAddress, solver: r.solver === ethers.ZeroAddress ? null : r.solver, key: r.solver === ethers.ZeroAddress ? null : "0x" + r.key.toString(16),
+      broken: !open, solver: open ? null : r.solver, key: open ? null : "0x" + r.key.toString(16),
       brokenAt: Number(r.brokenAt) || null, tx: brokenTx[N] || null, bounty: Number(r.bounty) / 1e6, paid: r.paid };
-  }).sort((a, b) => a.n - b.n);
-  const fuses = await Promise.all([["qTSLA", DEP.qTSLA], ["qTSLAd", DEP.qTSLAd]].filter(([, a]) => a).map(async ([k, a]) => {
-    const F = new ethers.Contract(a, FUSE_ABI, provider);
-    const [blown, blownAt, blownLevel, threshold, delay, win, supply, symbol, name] = await Promise.all([F.blown(), F.blownAt(), F.blownLevel(), F.threshold(), F.delay(), F.window(), F.totalSupply(), F.symbol(), F.name()]);
-    return { key: k, address: a, name, symbol, blown, blownAt: Number(blownAt) || null, blownLevel: Number(blownLevel) || null, threshold: Number(threshold), delay: Number(delay), window: Number(win), supply: Number(ethers.formatUnits(supply, 18)) };
-  }));
+  });
+  let k = 1 + SIZES.length;
+  const fuses = FUSES.map(([key, address]) => {
+    const v = Object.fromEntries(FUSE_FIELDS.map((f) => [f, dec(FI, f, k++)[0]]));
+    return { key, address, name: v.name, symbol: v.symbol, blown: v.blown, blownAt: Number(v.blownAt) || null, blownLevel: Number(v.blownLevel) || null,
+      threshold: Number(v.threshold), delay: Number(v.delay), window: Number(v.window), supply: Number(ethers.formatUnits(v.totalSupply, 18)) };
+  });
   return { network: NET, chainId: DEP.chainId, explorer: EXPLORER, seed: DEP.seed, source: DEP.source, addresses: { ladder: DEP.ladder, qTSLA: DEP.qTSLA, qTSLAd: DEP.qTSLAd, tsla: DEP.tsla, usdg: DEP.usdg },
     threatLevel: Number(level), block: { number: block.number, time: block.timestamp }, rungs, fuses, readAt: Date.now() };
 }
 let last = null, inflight = null;
-// one chain read at a time: a request during a read waits for it instead of starting another
+const withTimeout = (p, ms) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error("chain read timed out")), ms))]);
+// one chain read at a time, never longer than 20 s; visitors always get the last good read right away
 function refresh() {
-  if (!inflight) inflight = readState().then((v) => (last = v), (e) => { if (!last || last.error) last = { error: e.shortMessage || e.message }; else last.stale = true; return last; }).finally(() => { inflight = null; });
+  if (!inflight) inflight = withTimeout(readState(), 20_000).then((v) => (last = v), (e) => { if (!last || last.error) last = { error: e.shortMessage || e.message }; else last.stale = true; return last; }).finally(() => { inflight = null; });
   return inflight;
+}
+async function current() {
+  if (last && !last.error) { if (Date.now() - last.readAt > 15_000) refresh(); return last; }
+  return withTimeout(refresh(), 12_000).catch(() => ({ error: "chain read timed out" }));
 }
 refresh(); setInterval(refresh, 15_000).unref();
 
@@ -71,7 +91,7 @@ function send(res, code, body, type = "application/json") {
 createServer(async (req, res) => {
   try {
     const url = new URL(req.url, "http://x");
-    if (url.pathname === "/api/state") return send(res, 200, last && !last.error && Date.now() - last.readAt < 60_000 ? last : await refresh());
+    if (url.pathname === "/api/state") return send(res, 200, await current());
     if (url.pathname === "/api/ladder") return send(res, 200, await readFile(join(ROOT, "data/ladder.json")));
     let p = normalize(decodeURIComponent(url.pathname)).replace(/^(\.\.[/\\])+/, "");
     if (p.endsWith("/")) p += "index.html";

@@ -36,21 +36,21 @@
       <h1 class="hero-title">The quantum alarm<br />that can't be <span class="serif-italic">faked.</span></h1>
       <p class="hero-subtitle">A ladder of locks nobody holds the keys to. When one breaks, every contract on Robinhood Chain knows, and fused stock tokens lock themselves.</p>
       <div class="hero-cta-row">
-        <a class="btn-dark" href="/ladder">See the ladder <span>→</span></a>
+        <a class="btn-white cta" href="/ladder">See the ladder <span class="arrow">→</span></a>
         <a class="btn-glass" href="#ecosystem">How it works</a>
       </div>
     </div>
 
     <div class="hero-bottom-stage">
-      <div class="partner-col"><span>Bitcoin #980,519</span><span>keccak256</span></div>
+      <div class="partner-col"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 4h7a3 3 0 0 1 0 6H7zM7 10h8a3.5 3.5 0 0 1 0 7H7zM7 4v13M10 2v2M13 2v2M10 17v3M13 17v3"/></svg>Bitcoin</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg>keccak256</span></div>
 
       <div class="workspace-window">
         <div class="window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="win-title" id="winTitle">threatLevel()</span></div>
         <div class="window-body">
           <div>
-            <div class="win-nav-item active">Ladder</div>
-            <div class="win-nav-item">Fuses</div>
-            <div class="win-nav-item">Seed</div>
+            <div class="win-nav-item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3v18M17 3v18M7 8h10M7 13h10M7 18h10"/></svg>Ladder</div>
+            <div class="win-nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Fuses</div>
+            <div class="win-nav-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12h8M12 8v8"/></svg>Seed</div>
           </div>
           <div id="miniRungs">
             <div class="deal-card"><strong>Loading rungs</strong><div class="skeleton-line"></div></div>
@@ -65,7 +65,7 @@
         </div>
       </div>
 
-      <div class="partner-col right"><span>Robinhood Chain</span><span>Pollard rho</span></div>
+      <div class="partner-col right"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>Robinhood Chain</span><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="13" cy="9" r="5"/><path d="M8 9v12"/></svg>Pollard rho</span></div>
     </div>
   </header>
 
@@ -81,17 +81,18 @@
         <div class="arch-frame"><div class="arch-corners">
           <div class="flow-showcase">
             <img class="flow-bg" src="img/flow.jpg" alt="Morning mist over rolling green hills" />
+            <svg class="flow-lines" id="flowLines" aria-hidden="true"></svg>
             <div class="flow-overlay">
               <div class="pill-stack left">
-                <div class="glass-node">Bitcoin block #980,519</div>
-                <div class="glass-node">keccak256 → curve</div>
-                <div class="glass-node" id="flowRungs">14 rungs, 40 to 256 bits</div>
+                <div class="glass-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 4h7a3 3 0 0 1 0 6H7zM7 10h8a3.5 3.5 0 0 1 0 7H7zM7 4v13M10 2v2M13 2v2M10 17v3M13 17v3"/></svg>Bitcoin block #980,519</div>
+                <div class="glass-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg>keccak256 → curve</div>
+                <div class="glass-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3v18M17 3v18M7 8h10M7 13h10M7 18h10"/></svg><span id="flowRungs">14 rungs, 40 to 256 bits</span></div>
               </div>
-              <div class="core-tile-wrap"><div class="core-tile"><div class="radial-dots"></div></div></div>
+              <div class="core-tile-wrap"><div class="core-tile"><div class="radial-dots" id="dots"></div></div></div>
               <div class="pill-stack right">
-                <div class="glass-node" id="flowLevel">threatLevel() = …</div>
-                <div class="glass-node" id="flowDemo">qTSLAd fuse …</div>
-                <div class="glass-node" id="flowReal">qTSLA armed at 128 bits</div>
+                <div class="glass-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span id="flowLevel">threatLevel() = …</span></div>
+                <div class="glass-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span id="flowDemo">qTSLAd fuse …</span></div>
+                <div class="glass-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span id="flowReal">qTSLA armed at 128 bits</span></div>
               </div>
             </div>
           </div>
@@ -116,8 +117,9 @@
           <div class="bento-stage">
             <img class="bento-bg" src="img/bento.jpg" alt="Sunlit sage valley" />
             <div class="glass-bento">
-              <h3 class="card-title">The ladder, live</h3>
-              <p class="card-desc">Each rung is a toy curve y² = x³ + b of a different size. Broken rungs show who broke them and when.</p>
+              <h3 class="card-title">Work to break each rung</h3>
+              <p class="card-desc">Pollard rho needs about 2<sup>n/2</sup> steps for an n-bit rung. Lit points are rungs already broken on mainnet.</p>
+              <div class="chart" id="chart"></div>
               <div class="ladder-strip" id="ladderStrip"></div>
             </div>
             <div class="bento-right-stack">
@@ -134,6 +136,7 @@
               </div>
               <div class="glass-bento">
                 <h3 class="card-title">Threat level <span class="lvl-num" id="bentoLevel">–</span></h3>
+                <div class="ticks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
                 <div class="slider-track"><div class="slider-fill" id="bentoFill" style="width:0"></div><div class="slider-thumb" id="bentoThumb" style="left:0"></div><span class="track-mark" title="Public classical records stop below 120 bits"></span></div>
                 <div class="track-legend"><span>40</span><span>≈120: public classical records</span><span>256</span></div>
               </div>
