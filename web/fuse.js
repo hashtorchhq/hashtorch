@@ -17,8 +17,8 @@
   const newSecret = (label) => { const s = E.hexlify(E.randomBytes(32)); download(`hashtorch-${fuse().symbol}-${label}-secret.txt`, `Hashtorch ${fuse().symbol} secret (${label})\nfuse ${fuse().address}\nsecret ${s}\nlock   ${lockFor(s)}\nKeep this offline. Anyone with it can move a fused balance after the fuse blows.\n`); return s; };
 
   async function loadState() {
-    try { S = await (await fetch("/api/state")).json(); } catch { return; }
-    if (S.error) { $("#net").textContent = "The chain did not answer. Retrying."; return; }
+    try { S = await (await fetch("/api/state")).json(); } catch { setTimeout(loadState, 3000); return; }
+    if (S.error) { $("#net").textContent = "The chain did not answer. Retrying."; setTimeout(loadState, 4000); return; }
     $("#net").textContent = S.network === "mainnet" ? "Live on Robinhood Chain mainnet" : "Local demo chain";
     $("#fusePick").innerHTML = S.fuses.map((f) => `<button class="filter-pill${f.key === pick ? " active" : ""}" data-k="${f.key}" type="button">${f.symbol} · ${f.threshold}-bit fuse${f.blown ? " · blown" : ""}</button>`).join("");
     document.querySelectorAll("#fusePick .filter-pill").forEach((b) => b.addEventListener("click", () => { pick = b.dataset.k; render(); loadMine(); }));

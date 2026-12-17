@@ -5,8 +5,8 @@
   const hexBits = (h) => (BigInt(h).toString(2).length);
   const when = (t) => t ? new Date(t * 1000).toISOString().slice(0, 16).replace("T", " ") + " UTC" : "–";
   async function load() {
-    let s; try { s = await (await fetch("/api/state")).json(); } catch { return; }
-    if (s.error) { $("#net").textContent = "The chain did not answer. Retrying."; return; }
+    let s; try { s = await (await fetch("/api/state")).json(); } catch { setTimeout(load, 3000); return; }
+    if (s.error) { $("#net").textContent = "The chain did not answer. Retrying."; setTimeout(load, 4000); return; }
     const link = (kind, v, label) => s.explorer ? `<a href="${s.explorer}/${kind}/${v}" target="_blank" rel="noopener">${label}</a>` : label;
     $("#net").textContent = s.network === "mainnet" ? "Live on Robinhood Chain mainnet" : "Local demo chain";
     const broken = s.rungs.filter((r) => r.broken), open = s.rungs.filter((r) => !r.broken);

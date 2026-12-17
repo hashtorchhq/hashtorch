@@ -5,9 +5,7 @@ a.btn-dark, a.btn-glass, a.btn-white, a.btn-outline { text-decoration: none; dis
 .btn-dark:hover { background: #2a2d31; } .btn-white:hover { background: #f1efe9; } .btn-glass:hover { background: rgba(255,255,255,.5); } .btn-outline:hover { background: #fff; }
 .btn-dark:active, .btn-glass:active, .btn-white:active, .btn-outline:active, .filter-pill:active { transform: scale(.97); }
 :is(a, button):focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 3px; }
-.hero-bg { object-position: 60% 35%; }
-.brand-mark { overflow: hidden; padding: 0; }
-.brand-mark img { width: 100%; height: 100%; object-fit: cover; }
+.hero-bg { object-position: 50% 50%; }
 .nav-signin:hover { text-decoration: underline; }
 
 /* hero window: live ladder */

@@ -55,8 +55,12 @@ async function readState() {
   return { network: NET, chainId: DEP.chainId, explorer: EXPLORER, seed: DEP.seed, source: DEP.source, addresses: { ladder: DEP.ladder, qTSLA: DEP.qTSLA, qTSLAd: DEP.qTSLAd, tsla: DEP.tsla, usdg: DEP.usdg },
     threatLevel: Number(level), block: { number: block.number, time: block.timestamp }, rungs, fuses, readAt: Date.now() };
 }
-let last = null;
-async function refresh() { try { last = await readState(); } catch (e) { if (!last) last = { error: e.shortMessage || e.message }; else last.stale = true; } return last; }
+let last = null, inflight = null;
+// one chain read at a time: a request during a read waits for it instead of starting another
+function refresh() {
+  if (!inflight) inflight = readState().then((v) => (last = v), (e) => { if (!last || last.error) last = { error: e.shortMessage || e.message }; else last.stale = true; return last; }).finally(() => { inflight = null; });
+  return inflight;
+}
 refresh(); setInterval(refresh, 15_000).unref();
 
 function send(res, code, body, type = "application/json") {
