@@ -247,3 +247,7 @@ footer .footer-upper { position: relative; }
 .deal-card { padding: 9px 11px; margin-bottom: 7px; }
 @media (min-width: 1600px) { .hero { min-height: 740px; } .hero-content { margin-top: 52px; } }
 .brand-mark.logotile, .hero .brand-mark.logotile { box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+/* logo: the bare mark, black, no tile; white on the dark inner-page headers */
+.brand-mark.logomark, .hero .brand-mark.logomark { width: 34px; height: 34px; background: none; box-shadow: none; border-radius: 0; padding: 0; overflow: visible; }
+.brand-mark.logomark img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.page-top .brand-mark.logomark img { filter: invert(1); }
