@@ -296,3 +296,24 @@ a.soc:focus-visible { outline: 2px solid #138a4c; outline-offset: 2px; }
 #demo .demo-frame, #demo .demo-cap { max-width: 1000px; margin-left: auto; margin-right: auto; }
 #demo .demo-cap { text-align: center; }
 #demo .demo-tabs { justify-content: center; }
+/* CA chip in the top bar ("Coming soon" until the owner saves the address in /studio) */
+.ca { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 6px 0 12px; border-radius: 8px; border: 1px dashed rgba(16,37,26,.35); background: rgba(255,255,255,.72); backdrop-filter: blur(8px); font: 500 12.5px/1 "JetBrains Mono", ui-monospace, monospace; color: #10251a; white-space: nowrap; }
+.ca.soon { padding-right: 12px; }
+.ca [hidden] { display: none !important; }
+.ca-k { color: #138a4c; font-weight: 700; }
+.ca-addr { opacity: .72; font-variant-numeric: tabular-nums; } .ca:not(.soon) .ca-addr { opacity: 1; }
+.ca-copy { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 6px; border: 0; background: #10251a; color: #fff; cursor: pointer; transition: transform .15s ease, background .15s ease; }
+.ca-copy:active { transform: scale(.92); } .ca-copy.ok { background: #138a4c; }
+.ca-buy { height: 26px; display: inline-flex; align-items: center; padding: 0 10px; border-radius: 6px; background: #138a4c; color: #fff; font: 600 12px var(--font-sans); text-decoration: none; }
+.ca-copy:focus-visible, .ca-buy:focus-visible { outline: 2px solid #138a4c; outline-offset: 2px; }
+.page-top .ca { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.3); color: #fff; }
+.page-top .ca-k { color: #7ee6b0; } .page-top .ca-copy { background: #fff; color: #10251a; }
+@media (max-width: 1180px) { .nav-actions a.btn-white { display: none; } }
+@media (max-width: 640px) { .ca { height: 34px; padding: 0 10px; font-size: 11.5px; } .nav-social { display: none; } }
+/* burns list */
+#burns[hidden] { display: none; }
+.burns-head { display: flex; justify-content: space-between; align-items: end; gap: 32px; flex-wrap: wrap; border-bottom: 1px solid rgba(20,22,24,.15); padding-bottom: 22px; }
+.burns-stats { display: flex; gap: 40px; } .burns-stats b { display: block; font-size: clamp(28px, 3.2vw, 42px); letter-spacing: -.02em; } .burns-stats span { font-size: 13px; color: var(--ink-secondary); }
+.bn-list { list-style: none; margin: 0; padding: 0; } .bn-list a { display: grid; grid-template-columns: 1fr auto auto; gap: 24px; padding: 16px 0; border-bottom: 1px solid rgba(20,22,24,.08); color: inherit; text-decoration: none; }
+.bn-list a:hover { background: rgba(19,138,76,.05); } .bn-when { color: var(--ink-secondary); font: 500 12px "JetBrains Mono", monospace; }
+@media (max-width: 640px) { .bn-list a { grid-template-columns: 1fr; gap: 4px; } }
