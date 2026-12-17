@@ -10,3 +10,6 @@ brand/raw/*.png
 .env*
 *.key
 konten-x/
+brand/
+deploy.sh
+finish-https.sh

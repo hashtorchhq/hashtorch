@@ -4,7 +4,7 @@
 
 A quantum alarm that can't be faked, and stock tokens that lock themselves when it rings.
 
-[hashtorch.com](https://hashtorch.com) · [X @hashtorchquant](https://x.com/hashtorchquant) · [The ladder](https://hashtorch.com/ladder) · [The fuse](https://hashtorch.com/fuse) · [Live state](https://hashtorch.com/api/state)
+[hashtorch.com](https://hashtorch.com) · [The ladder](https://hashtorch.com/ladder) · [The fuse](https://hashtorch.com/fuse) · [Live state](https://hashtorch.com/api/state)
 
 **KanariLadder** is a ladder of discrete-log locks on toy elliptic curves (y² = x³ + b, the secp256k1 family), one per size
 from 40 to 256 bits. Every curve and both points of every rung come from keccak256 of a public seed, the hash of Bitcoin block
