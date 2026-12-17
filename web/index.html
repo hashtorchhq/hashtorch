@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kanari | The quantum alarm that can't be faked</title>
+  <meta name="description" content="A ladder of elliptic-curve locks seeded from a Bitcoin block, so nobody holds the keys. When a rung breaks, threatLevel() rises on Robinhood Chain, and fused stock tokens lock themselves." />
+  <link rel="icon" href="/favicon.ico" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="altura.css" />
+  <link rel="stylesheet" href="kanari.css" />
+</head>
+<body>
+  <!-- HERO -->
+  <header class="hero">
+    <img class="hero-bg" src="img/hero.jpg" alt="A golden canary on top of a ladder of brass padlocks above misty green hills" />
+    <div class="hero-scrim"></div>
+
+    <nav class="nav">
+      <a href="/" class="brand"><span class="brand-mark"><img src="img/logo-64.png" alt="" /></span><span>Kanari</span></a>
+      <div class="nav-pills">
+        <a href="#overview" class="active">Overview</a>
+        <a href="#ecosystem">How it works</a>
+        <a href="/ladder">Ladder</a>
+        <a href="/fuse">Fuse</a>
+      </div>
+      <div class="nav-actions">
+        <a class="btn-white" href="/ladder">Open the ladder</a>
+      </div>
+    </nav>
+
+    <div class="hero-content">
+      <div class="hero-badge" id="netBadge">Reading the chain…</div>
+      <h1 class="hero-title">The quantum alarm<br />that can't be <span class="serif-italic">faked.</span></h1>
+      <p class="hero-subtitle">A ladder of locks nobody holds the keys to. When one breaks, every contract on Robinhood Chain knows, and fused stock tokens lock themselves.</p>
+      <div class="hero-cta-row">
+        <a class="btn-dark" href="/ladder">See the ladder <span>→</span></a>
+        <a class="btn-glass" href="#ecosystem">How it works</a>
+      </div>
+    </div>
+
+    <div class="hero-bottom-stage">
+      <div class="partner-col"><span>Bitcoin #980,519</span><span>keccak256</span></div>
+
+      <div class="workspace-window">
+        <div class="window-bar"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="win-title" id="winTitle">threatLevel()</span></div>
+        <div class="window-body">
+          <div>
+            <div class="win-nav-item active">Ladder</div>
+            <div class="win-nav-item">Fuses</div>
+            <div class="win-nav-item">Seed</div>
+          </div>
+          <div id="miniRungs">
+            <div class="deal-card"><strong>Loading rungs</strong><div class="skeleton-line"></div></div>
+            <div class="deal-card"><strong>&nbsp;</strong><div class="skeleton-line"></div></div>
+          </div>
+          <div>
+            <strong>Threat level</strong>
+            <div class="mini-level"><b id="miniLevel">–</b><span>bits broken</span></div>
+            <div class="mini-meter"><i id="miniFill"></i><em title="Public classical records stop below 120 bits"></em></div>
+            <div class="mini-note" id="miniNote">&nbsp;</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="partner-col right"><span>Robinhood Chain</span><span>Pollard rho</span></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOW IT WORKS -->
+    <section id="ecosystem" class="section-pad">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">How it works</div>
+          <h2 class="section-title">From a Bitcoin block to a contract that <span class="serif-italic">reacts.</span></h2>
+          <p class="section-subtitle">Every lock is derived from one public block hash, so no one, the deployer included, knows any key. Breaking a lock is the only way to move the alarm.</p>
+        </div>
+        <div class="arch-frame"><div class="arch-corners">
+          <div class="flow-showcase">
+            <img class="flow-bg" src="img/flow.jpg" alt="Morning mist over rolling green hills" />
+            <div class="flow-overlay">
+              <div class="pill-stack left">
+                <div class="glass-node">Bitcoin block #980,519</div>
+                <div class="glass-node">keccak256 → curve</div>
+                <div class="glass-node" id="flowRungs">14 rungs, 40 to 256 bits</div>
+              </div>
+              <div class="core-tile-wrap"><div class="core-tile"><img class="core-logo" src="img/logo-256.png" alt="" /></div></div>
+              <div class="pill-stack right">
+                <div class="glass-node" id="flowLevel">threatLevel() = …</div>
+                <div class="glass-node" id="flowDemo">qTSLAd fuse …</div>
+                <div class="glass-node" id="flowReal">qTSLA armed at 128 bits</div>
+              </div>
+            </div>
+          </div>
+          <div class="steps-grid">
+            <div class="step-cell"><div class="step-num">01</div><div class="step-text">Seed the locks from Bitcoin</div><p class="step-sub">p, b, G and Q come out of keccak256 of block #980,519. The contract re-derives each one before it accepts a rung.</p></div>
+            <div class="step-cell"><div class="step-num">02</div><div class="step-text">Break a rung, prove it on chain</div><p class="step-sub">Find k with k·G = Q. Commit, wait five blocks, reveal. The contract checks the multiplication itself.</p></div>
+            <div class="step-cell"><div class="step-num">03</div><div class="step-text">Contracts read the level</div><p class="step-sub">threatLevel() is the largest rung ever broken. A fuse, a lender or a market can act on it in the same transaction.</p></div>
+          </div>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- WHY IT CAN'T BE FAKED -->
+    <section id="overview" class="section-pad">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Nothing up the sleeve</div>
+          <h2 class="section-title">Built so nobody can <span class="serif-italic">fake it.</span></h2>
+          <p class="section-subtitle">No admin sets the level, no lab announcement moves it, and no one can wind it back.</p>
+        </div>
+        <div class="arch-frame"><div class="arch-corners">
+          <div class="bento-stage">
+            <img class="bento-bg" src="img/bento.jpg" alt="Sunlit sage valley" />
+            <div class="glass-bento">
+              <h3 class="card-title">The ladder, live</h3>
+              <p class="card-desc">Each rung is a toy curve y² = x³ + b of a different size. Broken rungs show who broke them and when.</p>
+              <div class="ladder-strip" id="ladderStrip"></div>
+            </div>
+            <div class="bento-right-stack">
+              <div class="glass-bento">
+                <h3 class="card-title">Commit, then reveal</h3>
+                <div class="prompt-bar">
+                  <span class="mono-line" id="commitLine">commit( keccak256(n, k, solver) )</span>
+                  <div class="prompt-footer">
+                    <span style="color:var(--ink-muted);">wait 5 blocks, then reveal(n, k)</span>
+                    <div class="talk-pill"><span>k·G = Q</span><span class="send-circle">✓</span></div>
+                  </div>
+                </div>
+                <p class="card-desc" style="margin:14px 0 0">A key copied from the mempool always loses to the earlier commit.</p>
+              </div>
+              <div class="glass-bento">
+                <h3 class="card-title">Threat level <span class="lvl-num" id="bentoLevel">–</span></h3>
+                <div class="slider-track"><div class="slider-fill" id="bentoFill" style="width:0"></div><div class="slider-thumb" id="bentoThumb" style="left:0"></div><span class="track-mark" title="Public classical records stop below 120 bits"></span></div>
+                <div class="track-legend"><span>40</span><span>≈120: public classical records</span><span>256</span></div>
+              </div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- WHO IT'S FOR -->
+    <section id="teams" class="section-pad">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow">Built for Q-day</div>
+          <h2 class="section-title">One signal, three ways to <span class="serif-italic">use it.</span></h2>
+        </div>
+        <div class="filter-pills" id="teamFilterGroup">
+          <button class="filter-pill active" data-team="holders" type="button">Stock holders</button>
+          <button class="filter-pill" data-team="lenders" type="button">Lenders &amp; markets</button>
+          <button class="filter-pill" data-team="solvers" type="button">Solvers</button>
+        </div>
+        <div class="arch-frame"><div class="arch-corners">
+          <div class="team-grid" id="teamGrid"></div>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- NUMBERS -->
+    <section id="numbers" class="section-pad">
+      <div class="container">
+        <div class="pricing-top">
+          <div>
+            <div class="eyebrow">Measured, not claimed</div>
+            <h2 class="section-title" style="text-align:left;margin-bottom:0;">Where the ladder <span class="serif-italic">stands today.</span></h2>
+          </div>
+          <p class="section-subtitle" style="max-width:360px;">Small rungs fall to a laptop on purpose. They prove the pipe works end to end and calibrate what a classical computer can do.</p>
+        </div>
+        <div class="arch-frame"><div class="arch-corners">
+          <div class="pricing-grid">
+            <div class="pricing-col">
+              <div class="price-card">
+                <div>
+                  <div style="font-weight:600;">Solve a rung</div>
+                  <div class="price-amount" id="openBounty">– <span>open rungs</span></div>
+                  <ul class="price-list">
+                    <li>• Find k with k·G = Q for any rung</li>
+                    <li>• commit, wait 5 blocks, reveal</li>
+                    <li>• Bounty paid after a 30-block window</li>
+                  </ul>
+                </div>
+                <a class="btn-outline" href="/ladder">See the open rungs</a>
+              </div>
+            </div>
+            <div class="pricing-col" style="padding:0;">
+              <div class="pro-backdrop">
+                <img src="img/flow.jpg" alt="" />
+                <div class="price-card">
+                  <div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;"><strong>Fuse your TSLA</strong><span class="pill-dark" id="fuseState">armed</span></div>
+                    <div class="price-amount">1 hash <span>registered today</span></div>
+                    <ul class="price-list">
+                      <li>• Wrap TSLA into qTSLA, 1:1</li>
+                      <li>• A normal token until the 128-bit rung breaks</li>
+                      <li>• Then only your secret can move it</li>
+                    </ul>
+                  </div>
+                  <a class="btn-dark" style="width:100%;justify-content:center;" href="/fuse">Open the fuse</a>
+                </div>
+              </div>
+            </div>
+            <div class="pricing-col">
+              <div class="metric-cell"><div class="metric-val">44 s</div><div class="metric-lbl">to break the 64-bit rung on one laptop (Pollard rho, 10 threads)</div></div>
+              <div class="metric-cell"><div class="metric-val">228k gas</div><div class="metric-lbl">for the contract to check a 40-bit break itself</div></div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="arch-frame" style="border-left:none;border-right:none;border-bottom:none;">
+      <div class="footer-upper">
+        <div class="footer-links-col"><h4>Product</h4><ul><li><a href="/ladder">Ladder</a></li><li><a href="/fuse">Fuse</a></li><li><a href="/api/state">Live data</a></li></ul></div>
+        <div class="footer-cta-center">
+          <div class="eyebrow">Before Q-day, not after</div>
+          <h2 class="section-title">Watch the ladder. Fuse <span class="serif-italic">what matters.</span></h2>
+          <p class="section-subtitle" style="max-width:460px;margin:0 auto 22px;">Registering one hash today is all a fused token needs to stay yours after the alarm.</p>
+          <div class="hero-cta-row"><a class="btn-dark" href="/fuse">Fuse a token <span>→</span></a><a class="btn-outline" style="width:auto;padding:11px 20px;background:#fff;" href="/ladder">See the ladder</a></div>
+        </div>
+        <div class="footer-links-col right"><h4>Proof</h4><ul><li><a href="/api/ladder">Ladder parameters</a></li><li><a id="ftLadder" href="/ladder">Ladder contract</a></li><li><a href="/ladder#verify">Verify it yourself</a></li></ul></div>
+      </div>
+      <div class="footer-wordmark-stage">
+        <img src="img/footer.jpg" alt="" />
+        <div class="giant-wordmark">kanari</div>
+        <div class="footer-meta"><span>© 2026 Kanari. Not audited. Nothing here is investment advice.</span><span id="ftStatus">● Reading the chain</span></div>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

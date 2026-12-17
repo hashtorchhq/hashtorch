@@ -1,0 +1,38 @@
+{
+  "network": "robinhood-mainnet",
+  "chainId": 4663,
+  "deployer": "0x8377C8126f3aA17550981f12e8bF4414bca45863",
+  "seed": "0x000000000000000000004bd613d77291641361542468cc12ee1cbca186b73787",
+  "source": {
+    "chain": "bitcoin",
+    "height": 980519,
+    "hash": "000000000000000000004bd613d77291641361542468cc12ee1cbca186b73787",
+    "checked": [
+      "blockstream.info",
+      "blockchain.info"
+    ]
+  },
+  "tsla": "0x322F0929c4625eD5bAd873c95208D54E1c003b2d",
+  "usdg": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+  "ladder": "0x884b25FEfB276C40aAc1d847d626cfa513da4c8a",
+  "ladderBlock": 140144297,
+  "rungs": [
+    40,
+    48,
+    56,
+    64,
+    72,
+    80,
+    96,
+    112,
+    128,
+    144,
+    160,
+    192,
+    224,
+    256
+  ],
+  "qTSLA": "0x80FbE81a3C7F4fd9651a9Ec0471fdC44d5a82817",
+  "qTSLAd": "0xe2E8105A7D3530944E88eC2e9F2Dad60408fC177",
+  "deployedAt": "2026-12-17T07:35:54.747Z"
+}

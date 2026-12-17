@@ -1,0 +1,11 @@
+node_modules/
+engine/artifacts/
+engine/cache/
+data/private/
+data/deploy-local.json
+brand/raw/*.png
+*.log
+.DS_Store
+*.zip
+.env*
+*.key

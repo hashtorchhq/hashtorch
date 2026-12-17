@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kanari | Fuse</title>
+  <meta name="description" content="Wrap TSLA into qTSLA and register one hash. It behaves like TSLA until the Kanari ladder breaks its threshold rung; then only your secret moves it." />
+  <link rel="icon" href="/favicon.ico" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="altura.css" /><link rel="stylesheet" href="kanari.css" />
+</head>
+<body>
+  <header class="page-top">
+    <nav class="nav">
+      <a href="/" class="brand"><span class="brand-mark"><img src="img/logo-64.png" alt="" /></span><span>Kanari</span></a>
+      <div class="nav-pills"><a href="/">Overview</a><a href="/#ecosystem">How it works</a><a href="/ladder">Ladder</a><a href="/fuse" class="active">Fuse</a></div>
+      <div class="nav-actions"><button class="btn-white" id="connect" type="button">Connect wallet</button></div>
+    </nav>
+    <div class="page-head">
+      <div class="eyebrow" id="net">Reading the chain…</div>
+      <h1>Fuse a token. <span class="serif-italic">Keep it yours.</span></h1>
+      <p>qTSLA is TSLA, wrapped 1:1. It trades like any token until the ladder breaks its threshold rung. From then on, a signature alone moves nothing: only the secret behind the hash you registered can.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="section-pad" style="padding-top:56px">
+      <div class="container">
+        <div class="filter-pills" id="fusePick" style="justify-content:flex-start"></div>
+        <div class="arch-frame"><div class="arch-corners">
+          <div class="fuse-grid">
+            <div>
+              <div class="f-card">
+                <h3 id="fName">–</h3>
+                <p id="fDesc">–</p>
+                <dl class="kv" id="fKv"></dl>
+              </div>
+              <div class="f-card">
+                <h3>You</h3>
+                <p id="youNote">Connect a wallet on Robinhood Chain to see your balances.</p>
+                <dl class="kv" id="youKv"></dl>
+              </div>
+            </div>
+            <div id="actions">
+              <div class="f-card" data-phase="armed">
+                <h3>1 · Make your secret</h3>
+                <p>32 random bytes made in this browser. Only its hash goes on chain. Save the file somewhere offline: after the fuse, nothing else can move your qTSLA.</p>
+                <div class="f-row"><button class="btn-outline" id="genSecret" type="button" style="width:auto;padding:10px 18px">Generate and download</button></div>
+                <div class="f-row"><input id="secretIn" placeholder="or paste a secret (0x + 64 hex)" autocomplete="off" spellcheck="false" /><button class="btn-dark" id="setLock" type="button">Register its hash</button></div>
+                <div class="f-out" id="lockOut"></div>
+              </div>
+              <div class="f-card" data-phase="armed">
+                <h3>2 · Wrap or unwrap</h3>
+                <p>1 TSLA in, 1 qTSLA out, and back at any time before the fuse.</p>
+                <div class="f-row"><input id="amt" placeholder="amount, e.g. 0.001" inputmode="decimal" /><button class="btn-dark" id="wrap" type="button">Wrap</button><button class="btn-outline" id="unwrap" type="button" style="width:auto;padding:10px 18px">Unwrap</button></div>
+                <div class="f-out" id="wrapOut"></div>
+              </div>
+              <div class="f-card">
+                <h3>The fuse</h3>
+                <p id="blowNote">Anyone can blow the fuse once threatLevel() reaches the threshold. It cannot be reset.</p>
+                <div class="f-row"><button class="btn-dark" id="blow" type="button">Blow the fuse</button></div>
+                <div class="f-out" id="blowOut"></div>
+              </div>
+              <div class="f-card" data-phase="blown">
+                <h3>After the fuse · move with your secret</h3>
+                <p>Commit, wait the delay, reveal, wait the window, execute. A new secret is made for what stays behind, because revealing spends the old one.</p>
+                <div class="f-row"><input id="mSecret" placeholder="your secret (0x…)" autocomplete="off" spellcheck="false" /></div>
+                <div class="f-row"><input id="mTo" placeholder="send to (0x…)" /><input id="mAmt" placeholder="amount" inputmode="decimal" /></div>
+                <div class="f-row" style="align-items:center"><label style="font-size:13px;display:flex;gap:8px;align-items:center"><input type="checkbox" id="mExit" checked style="flex:none;min-width:0" /> exit to plain TSLA</label></div>
+                <div class="f-row"><button class="btn-dark" id="mCommit" type="button">1 · Commit</button><button class="btn-outline" id="mReveal" type="button" style="width:auto;padding:10px 18px">2 · Reveal</button><button class="btn-outline" id="mExec" type="button" style="width:auto;padding:10px 18px">3 · Execute</button></div>
+                <div class="f-out" id="moveOut"></div>
+              </div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-wordmark-stage" style="height:220px">
+      <img src="img/footer.jpg" alt="" />
+      <div class="giant-wordmark">kanari</div>
+      <div class="footer-meta"><span>© 2026 Kanari. Not audited. Wrap only what you can afford to test with.</span><span id="ftStatus">● Reading the chain</span></div>
+    </div>
+  </footer>
+  <script src="vendor/ethers.umd.min.js"></script>
+  <script src="fuse.js"></script>
+</body>
+</html>
