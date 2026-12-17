@@ -224,3 +224,6 @@ footer .footer-upper { position: relative; }
 .tl-rows span { color: var(--ink-muted); } .tl-rows b { font-weight: 600; color: var(--ink-primary); }
 @media (prefers-reduced-motion: reduce) { .tl-live i { animation: none; } }
 @media (max-width: 560px) { .tl-scale .mid { font-size: 9px; } .tl-rows div { font-size: 10.5px; gap: 6px; } }
+/* logo tile: square, white, like the Hashfort logotile, with the green H */
+.brand-mark.logotile, .hero .brand-mark.logotile { width: 34px; height: 34px; border-radius: 0; background: #fff; padding: 0; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(20,22,24,.08), 0 2px 8px rgba(0,0,0,.08); }
+.brand-mark.logotile img { width: 100%; height: 100%; display: block; }
