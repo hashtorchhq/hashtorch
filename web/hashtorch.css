@@ -251,3 +251,15 @@ footer .footer-upper { position: relative; }
 .brand-mark.logomark, .hero .brand-mark.logomark { width: 34px; height: 34px; background: none; box-shadow: none; border-radius: 0; padding: 0; overflow: visible; }
 .brand-mark.logomark img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .page-top .brand-mark.logomark img { filter: invert(1); }
+/* topbar social links */
+.nav-actions { display: flex; align-items: center; gap: 10px; }
+.nav-social { display: flex; align-items: center; gap: 6px; }
+.soc { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 8px; color: #10251a; background: rgba(255,255,255,.72); border: 1px solid rgba(16,37,26,.12); backdrop-filter: blur(8px); transition: background .18s ease, transform .18s ease; }
+.soc svg { width: 16px; height: 16px; }
+a.soc:hover { background: #fff; transform: translateY(-1px); }
+a.soc:focus-visible { outline: 2px solid #138a4c; outline-offset: 2px; }
+.soc-soon { cursor: default; } .soc-soon svg { opacity: .45; }
+.soc-soon em { position: absolute; bottom: -7px; left: 50%; transform: translateX(-50%); font: 600 9px/1 var(--font-sans); font-style: normal; letter-spacing: .02em; color: #fff; background: #138a4c; padding: 2px 5px; border-radius: 4px; }
+.page-top .soc { color: #fff; background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.14); }
+.page-top a.soc:hover { background: rgba(255,255,255,.16); }
+@media (max-width: 640px) { .soc { width: 34px; height: 34px; } .nav-actions a.btn-white { display: none; } }
